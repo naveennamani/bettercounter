@@ -1,5 +1,7 @@
 # BetterCounter Web
 
+[**Open BetterCounter**](https://bettercounter-ecru.vercel.app/) · [Android backup](https://github.com/naveennamani/bettercounter/tree/android-backup)
+
 A single-page counter app for Google and email/password accounts, backed by Supabase. All UI and counter logic run in the browser. There is no application server or framework to maintain.
 
 ## Change and deploy
@@ -13,6 +15,14 @@ The Android project's last version is preserved on the `android-backup` branch. 
 ## Supabase setup
 
 The project URL and browser publishable key in `public/config.js` are intentionally public. Never commit a service-role key, database password, Google secret or SMTP credential. A new installation requires a dedicated Supabase project: run `supabase/schema.sql` in its SQL editor, then change the two public settings in config.js. Do not apply the file to an unrelated database. Deploying the static site does not change the database. The authenticated role has row-level access only to a user's own counters and entries; anonymous clients cannot read them.
+
+### Production URLs
+
+| Setting | Value |
+|---|---|
+| [Supabase Site URL and redirect allow-list](https://supabase.com/dashboard/project/kwfqxhbwpvbwuggaxdks/auth/url-configuration) | `https://bettercounter-ecru.vercel.app/` |
+| Google authorized JavaScript origin | `https://bettercounter-ecru.vercel.app` |
+| Google authorized redirect URI | `https://kwfqxhbwpvbwuggaxdks.supabase.co/auth/v1/callback` |
 
 ### Once per production domain
 
