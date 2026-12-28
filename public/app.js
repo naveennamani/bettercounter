@@ -498,6 +498,16 @@ function renderCounter(counter) {
     if (e.target.closest('button')) return;
     openDetails(counter.id);
   });
+  const details = row.querySelector('.counter-main');
+  details.setAttribute('role','button');
+  details.tabIndex = 0;
+  details.setAttribute('aria-label', `View history for ${counter.name}: ${count}${counter.goal ? ' of ' + counter.goal : ''}`);
+  details.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openDetails(counter.id);
+    }
+  });
   row.querySelector('.plus').addEventListener('click', () => addEntry(counter));
   row.querySelector('.minus')?.addEventListener('click', async () => {
     if (!entries.length) return;
@@ -534,6 +544,7 @@ function openDetails(id) {
   state.chartAnchor = new Date();
   els.detailsPanel.classList.remove('hidden');
   renderDetails();
+  els.closeDetails.focus({preventScroll:true});
 }
 
 function renderDetails() {
@@ -611,8 +622,11 @@ function computeGoalLine(counter) {
 }
 
 function closeDetails() {
+  const id = state.selectedId;
   state.selectedId = null;
   els.detailsPanel.classList.add('hidden');
+  const trigger = [...els.counterList.children].find(row => row.dataset.id === id);
+  trigger?.querySelector('.counter-main')?.focus({preventScroll:true});
 }
 
 function openCounterDialog(counter = null) {

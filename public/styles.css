@@ -129,3 +129,5 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline:2px so
   .auth-card { padding:10px 2px; border:none; background:none; box-shadow:none; }
   .auth-card h1 { font-size:26px; }
 }
+.counter-main {cursor:pointer;}
+.counter-main:focus-visible {outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}
